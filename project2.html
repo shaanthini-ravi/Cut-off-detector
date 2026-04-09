@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>cutoff dedector</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+
+            /* Background Image */
+            background: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.6);
+            width: 300px;
+            margin: auto;
+            margin-top: 80px;
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            box-shadow: 0 0 15px black;
+        }
+
+        input {
+            margin: 10px;
+            padding: 10px;
+            width: 80%;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #00c6ff;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0072ff;
+        }
+
+        h2 {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>cutoff dedector</h1>
+
+        <input type="number" id="maths" placeholder="Maths"><br>
+        <input type="number" id="physics" placeholder="Physics"><br>
+        <input type="number" id="chemistry" placeholder="Chemistry"><br>
+
+        <button onclick="calculate()">Calculate</button>
+
+        <h2 id="cutoff"></h2>
+    </div>
+
+    <script>
+        function calculate() {
+            let m = Number(document.getElementById("maths").value);
+            let p = Number(document.getElementById("physics").value);
+            let c = Number(document.getElementById("chemistry").value);
+            
+            let cutoff = m  + (p / 2) + (c / 2);
+
+            document.getElementById("cutoff").innerText = "Cutoff: " + cutoff.toFixed(2);
+        }
+    </script>
+
+</body>
+</html>
